@@ -1,4 +1,5 @@
 Triangles Lecture Changes
+
 Line 17
 ```cpp
 #ifdef _WINDOWS
