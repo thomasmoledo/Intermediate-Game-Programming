@@ -24,11 +24,11 @@
 * Translate [base entity class](https://github.com/thomasmoledo/Intermediate-Game-Programming/tree/main/Raylib%20Projects/EntityClass) from RayLib notes into COP
 
 ### Week 6
-* Write up how everything in the new component project works
+* [Write up](https://github.com/thomasmoledo/Intermediate-Game-Programming/blob/main/Notes/Week6Notes.md) how everything in the new component project works
   * Step by step OOP -> COP
   * Define Registry, Component, Entity, Systems
   * How is main.cpp affected
-* Rewrite systems.cpp to be more similar to lectures
+* Rewrite systems.cpp (from Week 5 COP Entity Class raylib program)to be more similar to lectures
 
 ### Week 8
 * Translate [final notes lecture](https://github.com/thomasmoledo/Intermediate-Game-Programming/tree/main/Raylib%20Projects/Finale) to COP
