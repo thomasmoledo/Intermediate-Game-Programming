@@ -14,7 +14,7 @@
 * Translate [SDL3D Lecture](https://github.com/thomasmoledo/Intermediate-Game-Programming/tree/main/OpenGL%20Translations/19_3D) to new libraries
 
 ### Week 4
-* Research an take [notes](https://github.com/thomasmoledo/Intermediate-Game-Programming/blob/main/Notes/Lecture/Week4Notes.md) on Component Oriented Programming
+* Research an take [notes](https://github.com/thomasmoledo/Intermediate-Game-Programming/blob/main/Notes/Week4Notes.md) on Component Oriented Programming
   * ["Evolve Your Hierarchy"](https://cowboyprogramming.com/2007/01/05/evolve-your-heirachy/)—Mick West
   * ["Component"](https://gameprogrammingpatterns.com/component.html)—Bob Nystrom, Game Programming Patterns
   * ["Entity Systems are the Future of MMOG Development"](https://t-machine.org/index.php/2007/09/03/entity-systems-are-the-future-of-mmog-development-part-1/)—Adam Martin (Part 1 is enough for now).
