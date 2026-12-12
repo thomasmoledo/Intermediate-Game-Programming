@@ -1,0 +1,43 @@
+#pragma once
+
+#define GL_GLEXT_PROTOTYPES 1
+#include <glad/gl.h>
+#include <SDL3/SDL.h>
+#include <SDL3/SDL_opengl.h>
+#include <SDL3_mixer/SDL_mixer.h>
+#include <SDL3_image/SDL_image.h>
+#include <string>
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include "glm/mat4x4.hpp"
+#include "glm/gtc/matrix_transform.hpp"
+
+class ShaderProgram {
+    public:
+	
+		void Load(const char *vertexShaderFile, const char *fragmentShaderFile);
+		void Cleanup();
+
+		void SetModelMatrix(const glm::mat4 &matrix);
+        void SetProjectionMatrix(const glm::mat4 &matrix);
+        void SetViewMatrix(const glm::mat4 &matrix);
+	
+		void SetColor(float r, float g, float b, float a);
+	
+        GLuint LoadShaderFromString(const std::string &shaderContents, GLenum type);
+        GLuint LoadShaderFromFile(const std::string &shaderFile, GLenum type);
+    
+        GLuint programID;
+    
+        GLuint projectionMatrixUniform;
+        GLuint modelMatrixUniform;
+        GLuint viewMatrixUniform;
+		GLuint colorUniform;
+	
+        GLuint positionAttribute;
+        GLuint texCoordAttribute;
+    
+        GLuint vertexShader;
+        GLuint fragmentShader;
+};
