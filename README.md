@@ -1,8 +1,9 @@
 # Intermediate-Game-Programming
 
 ### Week 1
-* Run transformations in OpenGL locally without relying on “crazy setup” to make it easier for the students
-* Familiarize yourself with the first 2 weeks of lectures
+* Run transformations in OpenGL locally without relying on “crazy setup” to make it easier for the students (Ended up doing this with CMake in Visual Studio)
+* Familiarize yourself with and translate the first 2 weeks of lectures
+  * [Introduction](https://github.com/thomasmoledo/Intermediate-Game-Programming/tree/main/OpenGL%20Translations/1_Introduction) and [Triangles](https://github.com/thomasmoledo/Intermediate-Game-Programming/tree/main/OpenGL%20Translations/2_Triangles)
 
 ### Week 2
 * Add remaining libraries to template (glm and Shader files)
@@ -12,15 +13,15 @@
 * Translate [Shaders Lecture](https://github.com/thomasmoledo/Intermediate-Game-Programming/tree/main/OpenGL%20Translations/18_Shaders) to new libraries (encapsulates every lecture)
 * Translate [SDL3D Lecture](https://github.com/thomasmoledo/Intermediate-Game-Programming/tree/main/OpenGL%20Translations/19_3D) to new libraries
 
-### [Week 4](Lecture/Week4Notes.md)
-* Research COP
+### Week 4
+* Research an take [notes](https://github.com/thomasmoledo/Intermediate-Game-Programming/blob/main/Lecture/Week4Notes.md) on Component Oriented Programming
   * ["Evolve Your Hierarchy"](https://cowboyprogramming.com/2007/01/05/evolve-your-heirachy/)—Mick West
   * ["Component"](https://gameprogrammingpatterns.com/component.html)—Bob Nystrom, Game Programming Patterns
   * ["Entity Systems are the Future of MMOG Development"](https://t-machine.org/index.php/2007/09/03/entity-systems-are-the-future-of-mmog-development-part-1/)—Adam Martin (Part 1 is enough for now).
   * [EnTT docs—"Crash Course: entity-component system"](https://skypjack.github.io/entt/md_docs_2md_2entity.html) EnTT is a real, production-grade C++ ECS library (used in Minecraft's Bedrock engine, among others).
 
-### [Week 5](https://github.com/thomasmoledo/Intermediate-Game-Programming/tree/main/Raylib%20Projects/EntityClass)
-* Translate base entity class from RayLib notes into COP
+### Week 5
+* Translate [base entity class](https://github.com/thomasmoledo/Intermediate-Game-Programming/tree/main/Raylib%20Projects/EntityClass) from RayLib notes into COP
 
 ### Week 6
 * Write up how everything in the new component project works
