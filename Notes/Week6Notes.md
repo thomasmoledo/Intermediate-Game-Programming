@@ -1,10 +1,14 @@
-OOP to COP
-Create your registry class or import an Entity Component System
-Split your entity into components
-Rewrite your Entity class functionality into individual systems for each of the processes. (Render, Update, Transform, etc.)
-Update your main.cpp to call the systems instead of the methods of the entity class
-Components
+**OOP to COP**
+1. Create your registry class or import an Entity Component System
+2. Split your entity into components
+3. Rewrite your Entity class functionality into individual systems for each of the processes. (Render, Update, Transform, etc.)
+4. Update your main.cpp to call the systems instead of the methods of the entity class
+
+**Components**
+
 Instead of every field being under the entity class, they’re split up into components by functionality and placed in their own .h file. Since their functionality come from the systems, there is no need for a .cpp
+
+```cpp
 // COMPONENTS_H
 struct Transform2D
 {
@@ -43,9 +47,13 @@ struct Animation
     int   currentFrame = 0;
     float time         = 0.0f;
 };
+```
 
-Registry
+**Registry**
+
 We need to create a way to keep track of all our entities and their respective components so that's where the registry comes in. The registry is a collection of maps, one for each component. This allows us to access specific components in O(1) time instead of iterating through an array. Using the Entity number as the key.
+
+```cpp
 // REGISTRY_H
 using Entity = std::uint32_t;
 
@@ -78,18 +86,24 @@ struct Registry
         animations.erase(e);
     }
 };
+```
 
-Systems
-This is where all our functionality goes
+**Systems**
+
+This is where all our functionality goes (what used to be our class methods)
+
+```cpp
 // SYSTEMS_H
 void movementSystem(Registry &w, float dt);
 void animationSystem(Registry &w, float dt);
 void renderSystem(Registry &w);
 
-
 bool isColliding(const Registry &w, Entity a, Entity b);
+```
 
-Movement system. For each entity in the register that has a movement component, edit its Transform2D component with the values in its movement component. (Every entity will have a Transform2D component or else it has no location in the game world)
+**Movement system**. For each entity in the register that has a movement component, edit its Transform2D component with the values in its movement component. (Every entity will have a Transform2D component or else it has no location in the game world)
+
+```cpp
 // SYSTEMS_CPP
 void movementSystem(Registry &reg, float dt)
 {
@@ -98,14 +112,15 @@ void movementSystem(Registry &reg, float dt)
         auto iter = reg.transforms.find(e);
         if (iter == reg.transforms.end()) continue;
 
-
         iter->second.position.x += m.speed * m.direction.x * dt;
         iter->second.position.y += m.speed * m.direction.y * dt;
     }
 }
+```
 
+**Animation System**. Get the sprite and movement components from the registry, determine if the entity should be animated, get the frames for the correct direction, then update the current frame if max fps cap has been reached/passed.
 
-Animation System. Get the sprite and movement components from the registry, determine if the entity should be animated, get the frames for the correct direction, then update the current frame if max fps cap has been reached/passed.
+```cpp
 void animationSystem(Registry &reg, float dt)
 {
     for (auto &[e, anim] : reg.animations)
@@ -140,17 +155,11 @@ void animationSystem(Registry &reg, float dt)
         }
     }
 }
+```
 
+**Render System**
 
-
-
-
-
-
-
-
-
-Render System.
+```cpp
 void renderSystem(Registry &reg)
 {
     for (auto &[e, sprite] : reg.sprites)
@@ -161,7 +170,6 @@ void renderSystem(Registry &reg)
         const Transform2D &t = tIter->second;
        
         Rectangle src;
-
 
         // If sprite has an atlas, get the UV rectangle for the current 
      frame
@@ -175,7 +183,6 @@ void renderSystem(Registry &reg)
             const Movement &mov = mIter->second;
             const Animation &anim = aIter->second;
 
-
             // Get the texture coordinates from the current frame and 
          direction
             int frame = anim.atlas.at(mov.facing)[anim.currentFrame];
@@ -183,7 +190,6 @@ void renderSystem(Registry &reg)
                                  sprite.sheetDimensions.y, 
                            sprite.sheetDimensions.x);
         }
-
 
         // If sprite is a single texture, use the whole texture
         else
@@ -193,7 +199,6 @@ void renderSystem(Registry &reg)
                     static_cast<float>(sprite.texture.height) };
         }
 
-
         // Draw the sprite
         Rectangle dst    = { t.position.x, t.position.y, 
                        t.scale.x, t.scale.y };
@@ -201,14 +206,17 @@ void renderSystem(Registry &reg)
         DrawTexturePro(sprite.texture, src, dst, origin, t.angle, WHITE);
     }
 }
+```
 
-Main
-Main loop stays the same
+**Main**
+
+Main game loop stays exactly the same
+
+```cpp
 // MAIN_CPP
 int main(void)
 {
     initialise();
-
 
     while (gAppStatus == RUNNING)
     {
@@ -217,12 +225,14 @@ int main(void)
         render();
     }
 
-
     shutdown();
     return 0;
 }
+```
 
-Process input is the same but instead updates the player's movement component to be used in the movement system.
+**Process input** is almost identical but instead updates the player's movement component to be used in the movement system.
+
+```cpp
 void processInput()
 {
     Movement &m = gRegistry.movements.at(gPlayer);
@@ -241,8 +251,11 @@ void processInput()
 
     if (IsKeyPressed(KEY_Q) || WindowShouldClose()) gAppStatus = TERMINATED;
 }
+```
 
-Update is now a lot shorter since you don’t have to code functionality in it anymore, now only being used to call each system. Order of execution of the systems is important.
+**Update** is now a lot shorter since you don’t have to code functionality in it anymore, now only being used to call each system. Order of execution of the systems is important.
+
+```cpp
 void update()
 {
     float ticks     = static_cast<float>(GetTime());
@@ -256,8 +269,11 @@ void update()
 
     UpdateMusicStream(gBGM);
 }
+```
 
-Render is similar the same principle as update, now only calling the render system
+**Render** is similar the same principle as update, now only calling the render system
+
+```cpp
 void render()
 {
     BeginDrawing();
@@ -269,8 +285,11 @@ void render()
 
     EndDrawing();
 }
+```
 
-Shutdown’s only difference is that it loops through the registry to unload and erase everything.
+**Shutdown**'s only difference is that it loops through the registry to unload and erase everything.
+
+```cpp
 void shutdown()
 {
     for (auto &[e, s] : gRegistry.sprites) UnloadTexture(s.texture);
@@ -281,3 +300,4 @@ void shutdown()
     CloseAudioDevice();
     CloseWindow();
 }
+```
