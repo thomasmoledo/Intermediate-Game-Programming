@@ -6,11 +6,11 @@
 
 ### Week 2
 * Add remaining libraries to template (glm and Shader files)
-* Translate transformations lecture to new libraries, pretty much word for word
+* Translate [transformations lecture](https://github.com/thomasmoledo/Intermediate-Game-Programming/tree/main/OpenGL%20Translations/4_Transformations) to new libraries, pretty much word for word
 
 ### Week 3
-* Translate Shaders Lecture to new system (encapsulates every lecture)
-* Translate SDL3D Lecture (.zip on discord)
+* Translate [Shaders Lecture](https://github.com/thomasmoledo/Intermediate-Game-Programming/tree/main/OpenGL%20Translations/18_Shaders) to new libraries (encapsulates every lecture)
+* Translate [SDL3D Lecture](https://github.com/thomasmoledo/Intermediate-Game-Programming/tree/main/OpenGL%20Translations/19_3D) to new libraries
 
 ### [Week 4](Lecture/Week4Notes.md)
 * Research COP
@@ -19,7 +19,7 @@
   * ["Entity Systems are the Future of MMOG Development"](https://t-machine.org/index.php/2007/09/03/entity-systems-are-the-future-of-mmog-development-part-1/)—Adam Martin (Part 1 is enough for now).
   * [EnTT docs—"Crash Course: entity-component system"](https://skypjack.github.io/entt/md_docs_2md_2entity.html) EnTT is a real, production-grade C++ ECS library (used in Minecraft's Bedrock engine, among others).
 
-### Week 5
+### [Week 5](https://github.com/thomasmoledo/Intermediate-Game-Programming/tree/main/Raylib%20Projects/EntityClass)
 * Translate base entity class from RayLib notes into COP
 
 ### Week 6
@@ -30,22 +30,21 @@
 * Rewrite systems.cpp to be more similar to lectures
 
 ### Week 8
+* Translate [final notes lecture](https://github.com/thomasmoledo/Intermediate-Game-Programming/tree/main/Raylib%20Projects/Finale) to COP
 * Find a direction to take this for the course
-  * Jump from entity class to final notes in COP to “catch up”
-* Translate final notes lecture to COP
-* Find the most used components to add (inventory, hitboxes, ai)
+  * Find the most used components to add (inventory, hitboxes, ai)
 
 ### Week 9
-* Write an Intro to Component Oriented Programming Lecture
+* Write an [Intro to Component Oriented Programming Lecture](https://github.com/thomasmoledo/Intermediate-Game-Programming/blob/main/Lecture/lecture.md)
   * Use Github lectures as template
   * Theory + Entity Class
 
 ### Week 10
-* Set up a basic 3D program in Raylib
+* Set up [a basic 3D program in Raylib](https://github.com/thomasmoledo/Intermediate-Game-Programming/tree/main/Raylib%20Projects/3D)
   * Stay as close to the systems/coding style from class
   * Make it an easy transition
   * Transform a 3D Object
 
 ### Week 11
-* Write a program in raylib to simulate 3D collisions
+* Write [a program in raylib to simulate 3D collisions](https://github.com/thomasmoledo/Intermediate-Game-Programming/tree/main/Raylib%20Projects/Collisions)
 * Upload everything to GitHub and document it with README.md(s)
