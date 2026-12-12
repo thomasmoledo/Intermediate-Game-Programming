@@ -12,7 +12,7 @@
 * Translate Shaders Lecture to new system (encapsulates every lecture)
 * Translate SDL3D Lecture (.zip on discord)
 
-### Week 4
+### [Week 4](Lecture/Week4Notes.md)
 * Research COP
   * ["Evolve Your Hierarchy"](https://cowboyprogramming.com/2007/01/05/evolve-your-heirachy/)—Mick West
   * ["Component"](https://gameprogrammingpatterns.com/component.html)—Bob Nystrom, Game Programming Patterns
