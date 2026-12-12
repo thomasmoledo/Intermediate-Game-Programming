@@ -1,5 +1,7 @@
 # Intermediate-Game-Programming
 
+[Original Google Doc](https://docs.google.com/document/d/1HkDfM_usZ14yPsnzR0j-6tzNyPpKzzsSt5x_NP5g6ow/edit?usp=sharing)
+
 ### Week 1
 * Run transformations in OpenGL locally without relying on “crazy setup” to make it easier for the students (Ended up doing this with CMake in Visual Studio)
 * Familiarize yourself with and translate the first 2 weeks of lectures
